@@ -4,6 +4,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import java.util.List;
+import java.util.ArrayList;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 public class Mediatheque {
@@ -15,6 +19,10 @@ public class Mediatheque {
     private String nom;
     private String ville;
     
+    @OneToMany(mappedBy = "mediatheque")
+    @JsonIgnore 
+    private List<Film> films = new ArrayList<>();
+    
     public Mediatheque() {}
     
     public Long getId() { return id; }
@@ -25,4 +33,7 @@ public class Mediatheque {
     
     public String getVille() { return ville;}
     public void setVille(String ville) { this.ville = ville;}
+    
+    public List<Film> getFilms() { return films; }
+    public void setFilms(List<Film> films) { this.films = films;}
 }
