@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="S_vI7HZA3wEAOQdyjIyY">
+    <mxGraphModel dx="1649" dy="910" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Médiathèque" vertex="1">
+          <mxGeometry height="40" width="280" x="320" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="- Long id&lt;div&gt;- String nom&lt;/div&gt;&lt;div&gt;- String ville&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="280" x="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-22" edge="1" parent="1" source="3wL2xoP9sNe-Qf_2TsQO-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="3wL2xoP9sNe-Qf_2TsQO-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+ getId() : Long&lt;div&gt;+getNom() : String&lt;/div&gt;&lt;div&gt;+getVille() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setNom(String nom) : void&lt;/div&gt;&lt;div&gt;+setVille(String ville) : void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="280" x="320" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Film" vertex="1">
+          <mxGeometry height="40" width="280" x="320" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="- Long id&lt;div&gt;- String titre&lt;/div&gt;&lt;div&gt;-Int anneeSortie&lt;/div&gt;&lt;div&gt;-Int duree&lt;/div&gt;&lt;div&gt;-String nationalite&lt;/div&gt;&lt;div&gt;-Int nbOscars&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="280" x="320" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+ getId() : Long&lt;div&gt;+getTitre() : String&lt;/div&gt;&lt;div&gt;+getAnneeSortie() : Int&lt;/div&gt;&lt;div&gt;+getDuree() : Int&lt;/div&gt;&lt;div&gt;+getNationalite() : String&lt;/div&gt;&lt;div&gt;+getNbOscars() : Int&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setTitre(String titre) : void&lt;/div&gt;&lt;div&gt;+setAnneeSortie(Int anneeSortie) : void&lt;/div&gt;&lt;div&gt;+setDuree(Int duree) : void&lt;/div&gt;&lt;div&gt;+setNationalite(String nationalite) : void&lt;/div&gt;&lt;div&gt;+setNbOscars(Int nbOscars) : void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="280" x="320" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-30" edge="1" parent="1" source="3wL2xoP9sNe-Qf_2TsQO-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="3wL2xoP9sNe-Qf_2TsQO-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Genre" vertex="1">
+          <mxGeometry height="40" width="280" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="-Long code&lt;div&gt;-String libelle&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="280" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+getCode() : Long&lt;div&gt;+getLibelle() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setLibelle(String libelle) : void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="280" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-31" edge="1" parent="1" source="3wL2xoP9sNe-Qf_2TsQO-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="3wL2xoP9sNe-Qf_2TsQO-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="730.64" />
+              <mxPoint x="520" y="639.33" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Acteur" vertex="1">
+          <mxGeometry height="40" width="280" x="320" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="-Long code&lt;div&gt;-String nom&lt;/div&gt;&lt;div&gt;-String prenom&lt;/div&gt;&lt;div&gt;-Int age&lt;/div&gt;&lt;div&gt;-String sexe&lt;/div&gt;&lt;div&gt;-String nationalite&lt;/div&gt;&lt;div&gt;-String email&lt;/div&gt;&lt;div&gt;-String maisonEdition&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="280" x="320" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+getCode() : Long&lt;div&gt;+getNom() : String&lt;/div&gt;&lt;div&gt;+getPrenom() : String&lt;/div&gt;&lt;div&gt;+getAge() :&amp;nbsp; Int&lt;/div&gt;&lt;div&gt;+getSexe() : String&lt;/div&gt;&lt;div&gt;+getNationalite() : String&lt;/div&gt;&lt;div&gt;+getEmail() : String&lt;/div&gt;&lt;div&gt;+getMaisonEdition() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setNom(String nom) : void&lt;/div&gt;&lt;div&gt;+setPrenom(String prenom) : void&lt;/div&gt;&lt;div&gt;+setAge(Int age) : void&lt;/div&gt;&lt;div&gt;+setSexe(String sexe) : void&lt;/div&gt;&lt;div&gt;+setNationalite(String nationalite) : void&lt;/div&gt;&lt;div&gt;+setEmail(String email) : void&lt;/div&gt;&lt;div&gt;+setMaisonEdition(String maisonEdition) : void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="280" x="320" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-32" edge="1" parent="1" source="3wL2xoP9sNe-Qf_2TsQO-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="3wL2xoP9sNe-Qf_2TsQO-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Realisateur" vertex="1">
+          <mxGeometry height="40" width="280" x="640" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="-Long id&lt;div&gt;-String nom&lt;/div&gt;&lt;div&gt;-String prenom&lt;/div&gt;&lt;div&gt;-String nationalite&lt;/div&gt;&lt;div&gt;-String email&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="280" x="640" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+getId() : Long&lt;div&gt;+getNom() : String&lt;/div&gt;&lt;div&gt;+getPrenom() : String&lt;/div&gt;&lt;div&gt;+getNationalite() : String&lt;/div&gt;&lt;div&gt;+getEmail() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setNom(String nom) : void&lt;/div&gt;&lt;div&gt;+setPrenom(String prenom) : void&lt;/div&gt;&lt;div&gt;+setNationalite(String nationalite) : void&lt;/div&gt;&lt;div&gt;+setEmail(String email) : void&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+getNbFilms() : Int&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="280" x="640" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="420" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
+          <mxGeometry height="30" width="60" x="450" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="propose" vertex="1">
+          <mxGeometry height="30" width="60" x="460" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-27" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="appartient" vertex="1">
+          <mxGeometry height="30" width="60" x="110" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="fait jouer" vertex="1">
+          <mxGeometry height="30" width="60" x="430" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="realise par" vertex="1">
+          <mxGeometry height="30" width="60" x="750" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
+          <mxGeometry height="30" width="60" x="280" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1..*" vertex="1">
+          <mxGeometry height="30" width="60" x="90" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
+          <mxGeometry height="30" width="60" x="470" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
+          <mxGeometry height="30" width="60" x="590" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-37" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1..*" vertex="1">
+          <mxGeometry height="30" width="60" x="470" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1..*" vertex="1">
+          <mxGeometry height="30" width="60" x="770" y="700" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
