@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity 
 public class Film {
@@ -16,6 +18,10 @@ public class Film {
     private Integer duree;
     private String nationalite;
     private Integer nbOscars;
+    
+    @ManyToOne   //toujours la partie Many qui prend le JoinColumn 
+    @JoinColumn(name = "mediatheque_id")
+    private Mediatheque mediatheque;
     
     public Film() {}
     
