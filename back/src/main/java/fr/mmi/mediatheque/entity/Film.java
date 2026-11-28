@@ -52,7 +52,7 @@ public class Film {
     public Mediatheque getMediatheque() { return mediatheque;}
     public List<Genre> getGenres() { return genres;}
     public List<Acteur> getActeurs() { return acteurs;}
-    public List<Realisateur> gRealisateurs() { return realisateurs;}
+    public List<Realisateur> getRealisateurs() { return realisateurs;}
     
     public void setTitre(String titre) { this.titre = titre;}
     public void setAnneeSortie(Integer anneeSortie) { this.anneeSortie = anneeSortie;}
