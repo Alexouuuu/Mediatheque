@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="S_vI7HZA3wEAOQdyjIyY">
-    <mxGraphModel dx="1649" dy="910" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="777" dy="906" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -19,10 +19,10 @@
         <mxCell id="3wL2xoP9sNe-Qf_2TsQO-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Film" vertex="1">
           <mxGeometry height="40" width="280" x="320" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="- Long id&lt;div&gt;- String titre&lt;/div&gt;&lt;div&gt;-Int anneeSortie&lt;/div&gt;&lt;div&gt;-Int duree&lt;/div&gt;&lt;div&gt;-String nationalite&lt;/div&gt;&lt;div&gt;-Int nbOscars&lt;/div&gt;" vertex="1">
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="- Long id&lt;div&gt;- String titre&lt;/div&gt;&lt;div&gt;-Integer anneeSortie&lt;/div&gt;&lt;div&gt;-Integer duree&lt;/div&gt;&lt;div&gt;-String nationalite&lt;/div&gt;&lt;div&gt;-Integer nbOscars&lt;/div&gt;" vertex="1">
           <mxGeometry height="100" width="280" x="320" y="320" as="geometry" />
         </mxCell>
-        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+ getId() : Long&lt;div&gt;+getTitre() : String&lt;/div&gt;&lt;div&gt;+getAnneeSortie() : Int&lt;/div&gt;&lt;div&gt;+getDuree() : Int&lt;/div&gt;&lt;div&gt;+getNationalite() : String&lt;/div&gt;&lt;div&gt;+getNbOscars() : Int&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setTitre(String titre) : void&lt;/div&gt;&lt;div&gt;+setAnneeSortie(Int anneeSortie) : void&lt;/div&gt;&lt;div&gt;+setDuree(Int duree) : void&lt;/div&gt;&lt;div&gt;+setNationalite(String nationalite) : void&lt;/div&gt;&lt;div&gt;+setNbOscars(Int nbOscars) : void&lt;/div&gt;" vertex="1">
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+ getId() : Long&lt;div&gt;+getTitre() : String&lt;/div&gt;&lt;div&gt;+getAnneeSortie() : Integer&lt;/div&gt;&lt;div&gt;+getDuree() : Integer&lt;/div&gt;&lt;div&gt;+getNationalite() : String&lt;/div&gt;&lt;div&gt;+getNbOscars() : Integer&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setTitre(String titre) : void&lt;/div&gt;&lt;div&gt;+setAnneeSortie(Integer anneeSortie) : void&lt;/div&gt;&lt;div&gt;+setDuree(Integer duree) : void&lt;/div&gt;&lt;div&gt;+setNationalite(String nationalite) : void&lt;/div&gt;&lt;div&gt;+setNbOscars(Integer nbOscars) : void&lt;/div&gt;" vertex="1">
           <mxGeometry height="220" width="280" x="320" y="420" as="geometry" />
         </mxCell>
         <mxCell id="3wL2xoP9sNe-Qf_2TsQO-30" edge="1" parent="1" source="3wL2xoP9sNe-Qf_2TsQO-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="3wL2xoP9sNe-Qf_2TsQO-12">
@@ -48,10 +48,10 @@
         <mxCell id="3wL2xoP9sNe-Qf_2TsQO-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Acteur" vertex="1">
           <mxGeometry height="40" width="280" x="320" y="730" as="geometry" />
         </mxCell>
-        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="-Long code&lt;div&gt;-String nom&lt;/div&gt;&lt;div&gt;-String prenom&lt;/div&gt;&lt;div&gt;-Int age&lt;/div&gt;&lt;div&gt;-String sexe&lt;/div&gt;&lt;div&gt;-String nationalite&lt;/div&gt;&lt;div&gt;-String email&lt;/div&gt;&lt;div&gt;-String maisonEdition&lt;/div&gt;" vertex="1">
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="-Long code&lt;div&gt;-String nom&lt;/div&gt;&lt;div&gt;-String prenom&lt;/div&gt;&lt;div&gt;-Integer age&lt;/div&gt;&lt;div&gt;-String sexe&lt;/div&gt;&lt;div&gt;-String nationalite&lt;/div&gt;&lt;div&gt;-String email&lt;/div&gt;&lt;div&gt;-String maisonEdition&lt;/div&gt;" vertex="1">
           <mxGeometry height="130" width="280" x="320" y="770" as="geometry" />
         </mxCell>
-        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+getCode() : Long&lt;div&gt;+getNom() : String&lt;/div&gt;&lt;div&gt;+getPrenom() : String&lt;/div&gt;&lt;div&gt;+getAge() :&amp;nbsp; Int&lt;/div&gt;&lt;div&gt;+getSexe() : String&lt;/div&gt;&lt;div&gt;+getNationalite() : String&lt;/div&gt;&lt;div&gt;+getEmail() : String&lt;/div&gt;&lt;div&gt;+getMaisonEdition() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setNom(String nom) : void&lt;/div&gt;&lt;div&gt;+setPrenom(String prenom) : void&lt;/div&gt;&lt;div&gt;+setAge(Int age) : void&lt;/div&gt;&lt;div&gt;+setSexe(String sexe) : void&lt;/div&gt;&lt;div&gt;+setNationalite(String nationalite) : void&lt;/div&gt;&lt;div&gt;+setEmail(String email) : void&lt;/div&gt;&lt;div&gt;+setMaisonEdition(String maisonEdition) : void&lt;/div&gt;" vertex="1">
+        <mxCell id="3wL2xoP9sNe-Qf_2TsQO-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="+getCode() : Long&lt;div&gt;+getNom() : String&lt;/div&gt;&lt;div&gt;+getPrenom() : String&lt;/div&gt;&lt;div&gt;+getAge() :&amp;nbsp; Integer&lt;/div&gt;&lt;div&gt;+getSexe() : String&lt;/div&gt;&lt;div&gt;+getNationalite() : String&lt;/div&gt;&lt;div&gt;+getEmail() : String&lt;/div&gt;&lt;div&gt;+getMaisonEdition() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+setNom(String nom) : void&lt;/div&gt;&lt;div&gt;+setPrenom(String prenom) : void&lt;/div&gt;&lt;div&gt;+setAge(Integer age) : void&lt;/div&gt;&lt;div&gt;+setSexe(String sexe) : void&lt;/div&gt;&lt;div&gt;+setNationalite(String nationalite) : void&lt;/div&gt;&lt;div&gt;+setEmail(String email) : void&lt;/div&gt;&lt;div&gt;+setMaisonEdition(String maisonEdition) : void&lt;/div&gt;" vertex="1">
           <mxGeometry height="260" width="280" x="320" y="900" as="geometry" />
         </mxCell>
         <mxCell id="3wL2xoP9sNe-Qf_2TsQO-32" edge="1" parent="1" source="3wL2xoP9sNe-Qf_2TsQO-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="3wL2xoP9sNe-Qf_2TsQO-12">
