@@ -1,9 +1,15 @@
 package fr.mmi.mediatheque.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 
 @Entity 
 public class Acteur {
@@ -19,6 +25,10 @@ public class Acteur {
     private String email;
     private String maisonEdition;
     
+    @ManyToMany(mappedBy = "acteurs")
+    @JsonIgnore 
+    private List<Film> films = new ArrayList<>();
+    
     public Acteur() {}
     
     public Long getCode() { return code;}
@@ -29,6 +39,7 @@ public class Acteur {
     public String getNationalite() { return nationalite;}
     public String getEmail() { return email;}
     public String getMaisonEdition() { return maisonEdition;}
+    public List<Film> getFilms() { return films;}
     
     public void setNom(String nom) {this.nom = nom;}
     public void setPrenom(String prenom) { this.prenom = prenom;}
@@ -37,4 +48,5 @@ public class Acteur {
     public void setNationalite(String nationalite) { this.nationalite = nationalite;}
     public void setEmail(String email) { this.email = email;}
     public void setMaisonEdition(String maisonEdition) {this.maisonEdition = maisonEdition;}
+    public void setFilms(List<Film> films) { this.films = films;}
 }
