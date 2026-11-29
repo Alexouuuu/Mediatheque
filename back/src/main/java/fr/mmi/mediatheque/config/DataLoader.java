@@ -356,10 +356,21 @@ public class DataLoader implements CommandLineRunner{
         
         filmRepo.saveAll(List.of(titanic, avatar, terminator2, fightClub, matrix, inception, intouchables));
         
-        // --- Test pour vérifier l'ordre pour respecter les consignes ---
+        // --- Tests pour respecter les consignes ---
+        
         System.out.println(" --- Test films par Nombre d'oscars ---");
         for (Film f : filmRepo.filmsParNbOscars()) {
             System.out.println(f.getTitre() + " : " + f.getNbOscars() + " Oscars. ");
+        }
+        
+        System.out.println(" --- Test films multi-realisateurs ---");
+        for (Film f : filmRepo.filmsMultiRealisateurs()) {
+            System.out.println(f.getTitre());
+        }
+        
+        System.out.println(" --- Test tri Realisateurs par Nombre de films ---");
+        for (Realisateur r : realisateurRepo.triParNbFilms()) {
+            System.out.println(r.getNom());
         }
     }
 }

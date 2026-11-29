@@ -23,4 +23,7 @@ public interface FilmRepo extends JpaRepository<Film, Long>{
     
     @Query("SELECT f FROM Film f ORDER BY f.nbOscars DESC , f.anneeSortie DESC")
     List<Film> filmsParNbOscars();
+    
+    @Query("SELECT f FROM Film f WHERE SIZE(f.realisateurs) > 1")
+    List<Film> filmsMultiRealisateurs();
 }
