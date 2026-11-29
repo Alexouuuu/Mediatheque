@@ -355,5 +355,11 @@ public class DataLoader implements CommandLineRunner{
         intouchables.getActeurs().add(francoisCluzet);
         
         filmRepo.saveAll(List.of(titanic, avatar, terminator2, fightClub, matrix, inception, intouchables));
+        
+        // --- Test pour vérifier l'ordre pour respecter les consignes ---
+        System.out.println(" --- Test films par Nombre d'oscars ---");
+        for (Film f : filmRepo.filmsParNbOscars()) {
+            System.out.println(f.getTitre() + " : " + f.getNbOscars() + " Oscars. ");
+        }
     }
 }
