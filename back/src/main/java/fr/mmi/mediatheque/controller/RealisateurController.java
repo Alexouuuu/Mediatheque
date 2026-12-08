@@ -25,7 +25,14 @@ public class RealisateurController {
         return realisateurService.getAllRealisateurs();
     }
     
+    // le ou les réalisateurs avec le plus de films (ex aequo inclus)
     @GetMapping("/plus-de-films")
+    public List<Realisateur> plusDeFilms() {
+        return realisateurService.plusDeFilms();
+    }
+    
+    // le classement complet, pour l'afficher dans le front
+    @GetMapping("/classement")
     public List<Realisateur> triParNbFilms() {
         return realisateurService.triParNbFilms();
     }

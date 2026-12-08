@@ -1,122 +1,92 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
+import { api } from './api'
+import Accueil from './components/Accueil'
+import Catalogue from './components/Catalogue'
+import FilmModal from './components/FilmModal'
 
-function App() {
-  const [count, setCount] = useState(0)
+// Deux pages : l'accueil (#/) et le catalogue (#/catalogue). On lit la page dans l'adresse.
+function pageCourante() {
+  return window.location.hash === '#/catalogue' ? 'catalogue' : 'accueil'
+}
+
+export default function App() {
+  const [page, setPage] = useState(pageCourante)
+  const [mediatheques, setMediatheques] = useState([])
+  const [genres, setGenres] = useState([])
+  const [classement, setClassement] = useState([])
+  const [champions, setChampions] = useState(new Set())
+  const [source, setSource] = useState({ type: 'tout', id: null, titre: 'Tout le réseau' })
+  const [filmOuvert, setFilmOuvert] = useState(null)
+  const [erreur, setErreur] = useState(null)
+
+  useEffect(() => {
+    const suivre = () => setPage(pageCourante())
+    window.addEventListener('hashchange', suivre)
+    return () => window.removeEventListener('hashchange', suivre)
+  }, [])
+
+  // Les listes communes aux deux pages, chargées une seule fois.
+  useEffect(() => {
+    Promise.all([
+      api.mediatheques(),
+      api.genres(),
+      api.classementRealisateurs(),
+      api.realisateursPlusDeFilms(),
+    ])
+      .then(([m, g, c, p]) => {
+        setMediatheques(m)
+        setGenres(g)
+        setClassement(c)
+        setChampions(new Set(p.map((r) => r.id)))
+      })
+      .catch(() => setErreur('Le serveur ne répond pas. Lancez le back sur le port 8080, puis rechargez la page.'))
+  }, [])
+
+  // Choisir un filtre (genre, réalisateur, acteur...) ouvre le catalogue filtré.
+  function voirDansLeCatalogue(nouvelleSource) {
+    setFilmOuvert(null)
+    setSource(nouvelleSource)
+    window.location.hash = '#/catalogue'
+    window.scrollTo(0, 0)
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <header className="entete">
+        <a className="marque" href="#/">Films des médiathèques</a>
+        <nav aria-label="Pages">
+          <a href="#/" aria-current={page === 'accueil' ? 'page' : undefined}>Accueil</a>
+          <a href="#/catalogue" aria-current={page === 'catalogue' ? 'page' : undefined}>Catalogue</a>
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
+      {erreur ? (
+        <p className="erreur erreur-page" role="alert">{erreur}</p>
+      ) : page === 'accueil' ? (
+        <Accueil
+          mediatheques={mediatheques}
+          genres={genres}
+          classement={classement}
+          champions={champions}
+          onOuvrir={setFilmOuvert}
+          onToutVoir={voirDansLeCatalogue}
+        />
+      ) : (
+        <Catalogue
+          mediatheques={mediatheques}
+          genres={genres}
+          classement={classement}
+          champions={champions}
+          source={source}
+          onChoisir={setSource}
+        />
+      )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <FilmModal
+        filmId={filmOuvert}
+        onFermer={() => setFilmOuvert(null)}
+        onChoisir={voirDansLeCatalogue}
+      />
     </>
   )
 }
-
-export default App

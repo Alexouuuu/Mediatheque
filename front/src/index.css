@@ -1,111 +1,434 @@
+/*
+  Thème sombre de salle de cinéma : fond bleu nuit, affiches en vedette, un seul accent vert.
+  Une seule police (Public Sans). L'accueil est fait de rangées d'affiches qui défilent ;
+  le catalogue garde un tableau pour comparer les films.
+*/
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --fond: #0E1317;
+  --surface: #161D22;
+  --surface-2: #1E272D;
+  --encre: #EDF1F2;
+  --encre-douce: #9BA8AF;
+  --trait: #29333A;
+  --accent: #52B88F;
+  --accent-fonce: #1E5C47;
+  --accent-clair: rgb(82 184 143 / 0.14);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --police: 'Public Sans', system-ui, sans-serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  font: 16px/1.5 var(--police);
+  color: var(--encre);
+  background: var(--fond);
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* ---------- En-tête ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  align-items: center;
+  gap: 32px;
+  padding: 14px 40px;
+  background: linear-gradient(rgb(14 19 23 / 0.96), rgb(14 19 23 / 0.85));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--trait);
 }
+.marque { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; text-decoration: none; }
+.entete nav { display: flex; gap: 22px; }
+.entete nav a { text-decoration: none; color: var(--encre-douce); font-weight: 600; font-size: 0.95rem; }
+.entete nav a:hover { color: var(--encre); }
+.entete nav a[aria-current='page'] { color: var(--encre); box-shadow: 0 2px 0 var(--accent); }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
+.bouton {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  padding: 11px 20px;
+  border: 0;
+  background: rgb(255 255 255 / 0.14);
+  font-weight: 700;
+}
+.bouton:hover { background: rgb(255 255 255 / 0.22); }
+.bouton-principal { background: var(--encre); color: var(--fond); }
+.bouton-principal:hover { background: #FFFFFF; }
+
+.erreur {
+  max-width: 60ch;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-left: 4px solid #C0505E;
+}
+.erreur-page { margin: 40px; }
+
+/* ---------- Affiches ---------- */
+.affiche {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+.affiche-secours {
+  display: grid;
+  place-items: end start;
+  padding: 12px;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.15;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---------- Accueil : la vedette ---------- */
+.vedette {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
+  padding: 56px 40px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--trait);
+}
+.vedette-contenu { max-width: 620px; }
+.vedette-surtitre { color: var(--accent); font-weight: 700; }
+.vedette h1 {
+  margin-top: 10px;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.vedette-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 16px;
+  color: var(--encre-douce);
+  font-weight: 600;
+}
+.vedette-texte { margin-top: 14px; max-width: 56ch; font-size: 1.05rem; color: #D2DADD; }
+.vedette-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.vedette-affiche { width: 260px; }
+
+/* ---------- Accueil : les rangées ---------- */
+.rangees { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 36px 0 80px; }
+.rangee-tete {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 0 40px;
+  margin-bottom: 12px;
+}
+.rangee-tete h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+.tout-voir {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.tout-voir:hover { text-decoration: underline; }
+.fleches { margin-left: auto; display: flex; gap: 6px; }
+.fleches button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--trait);
+  background: var(--surface);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.fleches button:hover { background: var(--surface-2); }
+
+.piste {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 40px;
+  padding: 8px 40px 14px;
+  scrollbar-width: none;
+}
+.piste::-webkit-scrollbar { display: none; }
+.piste > li { flex: none; scroll-snap-align: start; }
+
+.carte {
+  display: grid;
+  gap: 2px;
+  width: 160px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.carte .affiche { margin-bottom: 8px; outline: 2px solid transparent; outline-offset: 3px; }
+.carte:hover .affiche { outline-color: var(--encre-douce); }
+.carte:focus-visible { outline: none; }
+.carte:focus-visible .affiche { outline-color: var(--accent); }
+.carte-titre {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.carte-info { font-size: 0.82rem; color: var(--encre-douce); }
+
+
+/* Les réalisateurs */
+.carte-real {
+  display: grid;
+  width: 180px;
+  height: 100%;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--trait);
+  background: var(--surface);
+  text-align: left;
+}
+.carte-real:hover { background: var(--surface-2); }
+.carte-real-nombre { font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--accent); }
+.carte-real-nom { margin-top: 10px; font-weight: 700; }
+.carte-real-info { font-size: 0.85rem; color: var(--encre-douce); }
+
+/* ---------- Fenêtre de la fiche ---------- */
+.modal {
+  width: min(880px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--trait);
+  background: var(--surface);
+  color: var(--encre);
+}
+.modal::backdrop { background: rgb(5 8 10 / 0.75); }
+.modal .fiche { border: 0; position: static; }
+.fermer {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.fermer:hover { background: rgb(255 255 255 / 0.22); }
+
+/* ---------- Catalogue ---------- */
+.page-catalogue {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+}
+.rayons {
+  padding: 28px 16px 40px 28px;
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+.rayons h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--encre-douce);
+  margin: 0 0 6px 10px;
+}
+.choix {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.choix:hover { background: var(--surface-2); }
+.choix[aria-pressed='true'] { background: var(--accent-clair); color: var(--accent); font-weight: 600; }
+.nombre { font-variant-numeric: tabular-nums; color: var(--encre-douce); }
+.mention { display: block; font-size: 0.75rem; font-weight: 600; color: var(--accent); }
+.avec-repere { display: inline-flex; align-items: center; gap: 7px; }
+.repere { flex: none; width: 9px; height: 9px;  }
+
+.contenu { padding: 28px 40px 60px 8px; min-width: 0; }
+.intitule h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+.intitule p { color: var(--encre-douce); margin-top: 2px; max-width: 70ch; }
+.recherche { margin-top: 18px; max-width: 520px; }
+.recherche label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--encre-douce); margin-bottom: 6px; }
+.recherche-champ { position: relative; }
+.recherche input {
+  width: 100%;
+  padding: 11px 90px 11px 14px;
+  font: inherit;
+  color: var(--encre);
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 0;
+}
+.recherche input::placeholder { color: var(--encre-douce); opacity: 0.7; }
+.recherche input:focus { outline: none; border-color: var(--accent); }
+.recherche-compte {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: var(--encre-douce);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.catalogue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.films {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  overflow: hidden;
+  font-size: 0.93rem;
+}
+.films th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--trait);
+  background: var(--surface-2);
+}
+.films td { padding: 10px 14px; border-bottom: 1px solid var(--trait); vertical-align: middle; }
+.films tbody tr:last-child td { border-bottom: 0; }
+.films tbody tr { cursor: pointer; }
+.films tbody tr:hover { background: var(--surface-2); }
+.films tbody tr[aria-selected='true'] { background: var(--accent-clair); }
+.films tbody tr[aria-selected='true'] td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.col-num, .col-rang { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.films th.col-num, .films th.col-rang { text-align: right; }
+.col-rang { width: 3.5rem; font-weight: 700; }
+.col-titre { display: flex; align-items: center; gap: 14px; }
+.vignette { width: 40px; flex: none;  }
+.vignette.affiche-secours { padding: 0; font-size: 0; }
+.titre-film {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.genres-film {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 3px;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+.vide {
+  padding: 28px 20px;
+  border: 1px dashed var(--trait);
+  color: var(--encre-douce);
+}
+
+/* ---------- Fiche du film ---------- */
+.fiche {
+  position: sticky;
+  top: 84px;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  padding: 20px 22px 22px;
+}
+.fiche-vide { color: var(--encre-douce); min-height: 80px; }
+.fiche-vignette { width: 110px; margin-bottom: 14px; }
+.fiche-texte > h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; }
+.fiche-large {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  padding: 26px;
+}
+.fiche-large .fiche-texte > h2 { font-size: 1.9rem; padding-right: 40px; line-height: 1.1; }
+.fiche-large .fiche-corps { grid-template-columns: minmax(0, 1fr); }
+.fiche-corps { display: grid; gap: 18px; margin-top: 14px; }
+.infos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--trait);
+}
+.infos > div { display: contents; }
+.infos dt { color: var(--encre-douce); font-size: 0.88rem; }
+.infos dd { font-weight: 600; font-size: 0.93rem; }
+.fiche-colonne h3 { font-size: 0.85rem; font-weight: 700; color: var(--encre-douce); margin-bottom: 4px; }
+.fiche-colonne h3:not(:first-child) { margin-top: 14px; }
+.personnes { display: grid; gap: 3px; }
+.personnes li { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+.lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-color: rgb(82 184 143 / 0.5);
+  text-underline-offset: 3px;
+  text-align: left;
+}
+.lien:hover { color: var(--accent); text-decoration-color: currentColor; }
+.detail { color: var(--encre-douce); font-size: 0.85rem; }
+
+/* ---------- Écrans moyens ---------- */
+@media (max-width: 1180px) {
+  .catalogue { grid-template-columns: minmax(0, 1fr); }
+  .fiche { position: static; max-width: 640px; }
+  .col-lieu { display: none; }
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 760px) {
+  .entete { padding: 12px 18px; gap: 18px; }
+  .marque { font-size: 1rem; }
+  .vedette { grid-template-columns: minmax(0, 1fr); padding: 28px 18px 36px; gap: 24px; }
+  .vedette-affiche { width: 150px; order: -1; }
+  .rangee-tete { padding: 0 18px; }
+  .fleches { display: none; }
+  .piste { padding: 6px 18px 12px; scroll-padding: 0 18px; }
+  .carte { width: 124px; }
+  .page-catalogue { grid-template-columns: minmax(0, 1fr); }
+  .rayons {
+    padding: 16px 18px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    border-bottom: 1px solid var(--trait);
+  }
+  .contenu { padding: 20px 18px 40px; }
+  .col-real, .col-duree { display: none; }
+  .films td, .films th { padding: 10px; }
+  .fiche-large { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .fiche-large .fiche-affiche { width: 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piste { scroll-behavior: auto; }
 }
